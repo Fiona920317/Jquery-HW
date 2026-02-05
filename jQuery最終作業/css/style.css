@@ -1,0 +1,393 @@
+/* http://meyerweb.com/eric/tools/css/reset/ 
+   v2.0 | 20110126
+   License: none (public domain)
+*/
+
+html, body, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, img, ins, kbd, q, s, samp,
+small, strike, strong, sub, sup, tt, var,
+b, u, i, center,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, embed, 
+figure, figcaption, footer, header, hgroup, 
+menu, nav, output, ruby, section, summary,
+time, mark, audio, video {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	font-size: 100%;
+	font: inherit;
+	vertical-align: baseline;
+}
+/* HTML5 display-role reset for older browsers */
+article, aside, details, figcaption, figure, 
+footer, header, hgroup, menu, nav, section {
+	display: block;
+}
+body {
+	line-height: 1;
+}
+ol, ul {
+	list-style: none;
+}
+blockquote, q {
+	quotes: none;
+}
+blockquote:before, blockquote:after,
+q:before, q:after {
+	content: '';
+	content: none;
+}
+table {
+	border-collapse: collapse;
+	border-spacing: 0;
+}
+
+
+/*以上為CSS reset*/
+*,*::before,*::after{
+    box-sizing: border-box;
+    text-decoration: none;
+}
+.wrap{
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.header{
+    width: 100%;
+}
+.header-bar{
+    display: flex;
+    justify-content: right;
+    background-color: #f6f6f8;
+}
+.header-bar li{
+    padding: 0.3rem 0;
+}
+.header-bar a{
+    display: block;
+    padding: 0.3rem 0.5rem;
+}
+.header-bar a:hover{
+    background-color: #e3e3e3;
+}
+.header-bar .fb-icon{
+    color: #4267b2;
+    border-right: 1px solid rgb(180, 180, 180);
+}
+.header-bar .twitter-icon{
+    color: #1daef2;
+}
+.header-content{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.header-logo{
+    display: block;
+    background-image: url(../images/logo.png);
+    width: 224px;
+    height: 50px;
+    text-indent: 101%;
+    overflow: hidden;
+    white-space: nowrap;
+}
+.header-menu-btn{
+    display: none;
+    margin-right: 1rem;
+    padding:5px;
+    font-size: 20px;
+    cursor: pointer;
+}
+.header-menu{
+    display: flex;
+    position: relative;
+}
+.header-menu>li>a{
+    display: block;
+    padding: 1.5rem 1rem;
+    text-align: center;
+    line-height: 1rem;
+    color: black;
+}
+.header-menu>li>a:hover,.active{
+    color: white !important;
+    background-color: #00cc99;
+}
+.second-level-menu-1, .second-level-menu-2{
+    display: none;
+    position: absolute;
+    top: 100%;
+    z-index: 101;
+}
+.second-level-menu-1 a{
+    display: block;
+    padding: 1rem 1.5rem;
+    color: white;
+    background-color: #00cc99;
+}
+.second-level-menu-2 a{
+    display: block;
+    padding: 1rem 1rem;
+    color: white;
+    background-color: #00cc99;
+}
+.swiper-slide{
+    position: relative;
+}
+.swiper-slide img{
+    max-width: 100%;
+}
+.swiper-content-bg{
+    max-width: 1000px;
+    width: 100%;
+    position: absolute;
+    top:30%;
+    left:0;
+    background-color: rgba(255,255,255,0.5);
+    padding: 3% 8%;
+}
+.swiper-content-bg p{
+    font-size: 30px;
+}
+/*調整pagination和swiper button的顏色*/
+:root{
+  --primary-gray:rgb(170, 170, 170);
+}
+.swiper-pagination-bullet{
+  background: var(--primary-gray) !important;
+}
+:root{
+    --swiper-theme-color: black !important;
+}
+.swiper-button-prev, .swiper-button-next{
+    color: var(--swiper-theme-color)
+}
+
+@media (max-width:767px) {
+    .header-content{
+        position: relative;
+    }
+    .header-menu{
+        /*設定寬高*/
+        display: block;
+        width: 100%;
+        max-width: 767px;
+        max-height: 0;
+        /*設定位置*/
+        display: flex;
+        position: absolute;
+        top:100%;
+        z-index: 100;
+        /*設定動畫*/
+        transition: max-height 0.8s;
+        overflow: hidden;
+        /*設定其他細節*/
+        background-color: white;
+    }
+    .header-menu li{
+        width: 33.333%;
+    }
+    .header-menu-btn{
+        display: block;
+    }
+    .active{
+        max-height: 200px;
+    }
+    .second-level-menu-1,.second-level-menu-2{
+        position: static;
+    }
+    .second-level-menu-1 li,.second-level-menu-2 li{
+        width: 100%;
+    }
+    .swiper-button-prev, .swiper-button-next{
+        display: none!important;
+    }
+    .swiper-content-bg p{
+        font-size: 20px;
+    }
+}
+.top{
+    position: fixed;
+    bottom: 0;
+    right: 0;
+}
+.top a{
+    display: block;
+    padding: 15px;
+    font-size: 20px;
+    color: white;
+    background-color: #00cc99;
+    border-radius: 100%;
+    opacity: 0.8;
+}
+.course{
+    display: flex;
+    justify-content: space-between;
+    padding: 1rem 1rem;
+    line-height: 1.3;
+}
+.course>li{
+    width: 32%;
+    padding: 1rem;
+    box-shadow: 0px 0px 3px gray;
+    border-radius: 5px;
+}
+.course-title{
+    text-align: center;
+    padding: 1rem 0;
+}
+.course-title img{
+    height: 100px;
+    max-width: 100%;
+}
+.course-title a{
+    display: block;
+    padding: 5px;
+    background-color: white;
+}
+.course-title h2{
+    font-size: 20px;
+    font-weight: bold;
+    padding-top: 0.5rem;
+}
+.course ul{
+    list-style: disc;
+    margin-left: 7px;
+}
+@media (max-width:767px){
+    .course{
+        flex-wrap: wrap;
+    }
+    .course>li{
+        width: 100%;
+        margin-bottom: 1rem;
+    }
+}
+.comparison{
+    margin: 1rem 0;
+}
+.comparison h2{
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+    padding: 1rem;
+}
+.comparison table{
+    width: 80%;
+    margin: 0 auto;
+}
+.comparison .the-first-row{
+    font-weight: bold;
+    border-top: 1px solid black;
+}
+.comparison table tr{
+    border-bottom: 1px solid black;
+}
+.comparison table td{
+    width: 25%;
+    padding: 0.5rem;
+}
+.comparison .special{
+    color: #00cc99;
+    font-weight: bold;
+}
+@media (max-width:767px){
+    .comparison table{
+        width: 90%;
+        font-size: 13px;
+    }
+    .hide-in-mobile{
+        display: none;
+    }
+}
+.leave-your-message{
+    background-image: linear-gradient(#e4fff8, #79dfc8);
+}
+.leave-your-message h2{
+    text-align: center;
+    font-size: 24px;
+    line-height: 1.3;
+    padding: 2rem 0;
+}
+.leave-your-message form{
+    width: 70%;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+.leave-your-message form div{
+    width: 48%;
+}
+.leave-your-message form label{
+    display: block;
+    padding: 6px 0;
+}
+.leave-your-message form input{
+    padding: 5px;
+    width: 100%;
+}
+.leave-your-message form textarea{
+    padding: 5px;
+    width: 100%;
+    height: 85%;
+}
+.leave-your-message .submit{
+    width: 20%;
+    line-height: 1.5rem;
+    margin: 5% auto;
+}
+@media (max-width:767px){
+    .leave-your-message h2{
+        font-size: 20px;
+    }
+    .leave-your-message form div{
+        width: 100%;
+    }
+    /*雖然前面打過，但還是再打一次以利檢查*/
+    .hide-in-mobile{
+        display: none;
+    }
+}
+.footer{
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem;
+}
+.footer h2 a{
+    display: block;
+    background-image: url(../images/logo.png);
+    width: 224px;
+    height: 50px;
+    text-indent: 101%;
+    overflow: hidden;
+    white-space: nowrap;
+}
+.footer ul li{
+    line-height:20px;
+}
+.footer ul li a{
+    color: #00cc99;
+    font-size: 18px;
+}
+.footer ul li a:hover{
+    background-color: #e3e3e3;
+}
+@media (max-width:767px){
+    .footer{
+        flex-wrap: wrap;
+    }
+    /*雖然前面打過，但還是再打一次以利檢查*/
+    .hide-in-mobile{
+        display: none;
+    }
+}
